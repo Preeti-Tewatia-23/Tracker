@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preeti Coaching Centre</title>
+  <meta name="description" content="Coaching centre website: courses, schedule, admissions, gallery and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#4f46e5; /* indigo-600 */
+      --brand-dark:#4338ca;
+      --bg:#0b1020;
+      --card:#11162a;
+      --muted:#94a3b8;
+      --text:#e6e8ee;
+      --accent:#22d3ee; /* cyan-400 */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto; background:linear-gradient(180deg,#070b19 0%, #0d1329 100%); color:var(--text)}
+    a{color:inherit;text-decoration:none}
+
+    /* NAVBAR */
+    .nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(180%) blur(8px); background:rgba(10,14,32,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:white;font-weight:700}
+    .menu{display:flex;gap:18px;flex-wrap:wrap}
+    .menu a{padding:8px 10px;border-radius:10px;color:var(--muted)}
+    .menu a:hover{background:rgba(255,255,255,.06);color:white}
+    .cta{background:linear-gradient(135deg,var(--brand),var(--accent));padding:10px 16px;border-radius:12px;color:white;font-weight:600}
+
+    /* HERO */
+    .hero{padding:72px 0 40px; position:relative; overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(79,70,229,.18);border:1px solid rgba(79,70,229,.35);color:#c7d2fe;padding:8px 12px;border-radius:999px;font-size:12px}
+    h1{font-size:44px;line-height:1.1;margin:14px 0 12px}
+    .lead{color:#cbd5e1;font-size:16px;max-width:680px}
+    .hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:16px; box-shadow:0 8px 30px rgba(0,0,0,.25)}
+    .card h4{margin:0 0 6px}
+    .stats{display:flex;gap:16px;margin-top:18px;color:#cbd5e1}
+    .hero img{width:100%;height:auto;border-radius:20px;border:1px solid rgba(255,255,255,.08)}
+
+    /* SECTIONS */
+    section{padding:64px 0;border-top:1px solid rgba(255,255,255,.06)}
+    section h2{font-size:32px;margin:0 0 10px}
+    section p.sub{color:#cbd5e1;margin:0 0 24px}
+
+    /* ABOUT */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    .about .box{background:var(--card);padding:20px;border-radius:18px;border:1px solid rgba(255,255,255,.06)}
+
+    /* COURSES */
+    .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;border:1px dashed rgba(255,255,255,.2);font-size:12px;color:#cbd5e1}
+    .price{font-weight:700}
+    details{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);padding:12px;border-radius:12px}
+    summary{cursor:pointer}
+
+    /* SCHEDULE */
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+    th,td{padding:14px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+    th{background:rgba(255,255,255,.04)}
+
+    /* ADMISSION */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .form{background:var(--card);padding:20px;border-radius:18px;border:1px solid rgba(255,255,255,.06)}
+    .row{display:grid;gap:10px;margin-bottom:14px}
+    input,select,textarea{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b1020;color:var(--text)}
+    button{border:0;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));color:white;font-weight:600;cursor:pointer}
+    .notice{font-size:12px;color:#94a3b8}
+
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:180px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.08);cursor:pointer}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+    .map-wrap{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+    .foot{display:flex;justify-content:space-between;align-items:center;margin:24px 0 0;color:#94a3b8;font-size:14px}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero-grid,.about,.contact,.grid-2{grid-template-columns:1fr}
+      .courses{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      h1{font-size:34px}
+      .hero-cards{grid-template-columns:1fr}
+      .courses{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .menu{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand"><span class="logo">PC</span> Preeti Coaching Centre</a>
+      <div class="menu">
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#admission">Admission</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#admission" class="cta">Enroll Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Learn • Practice • Achieve</span>
+        <h1>Future‑Ready Coaching for Boards • Entrance • Coding</h1>
+        <p class="lead">Personalised classes, small batches, and doubt‑clearing every day. Join our result‑oriented programs designed for school, college, and competitive exams.</p>
+        <div class="hero-cards">
+          <div class="card">
+            <h4>Expert Faculty</h4>
+            <p>Industry & Olympiad mentors with proven results.</p>
+          </div>
+          <div class="card">
+            <h4>Small Batches</h4>
+            <p>Max 20 students per batch for personal attention.</p>
+          </div>
+          <div class="card">
+            <h4>100% Doubt Support</h4>
+            <p>Daily doubt desk + WhatsApp support.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <span>⭐ 4.9/5 Rated</span>
+          <span>🎓 1200+ Students</span>
+          <span>🏆 5+ Years</span>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1600&auto=format&fit=crop" alt="Students learning"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about">
+      <div class="box">
+        <h2>About Us</h2>
+        <p class="sub">Hamari journey passion se start hui — har student ko smart tareeke se padhana.</p>
+        <p>Preeti Coaching Centre me hum concept clarity par focus karte hain: live lectures, practice sheets, weekly tests, aur performance tracking. Har student ko personalised roadmap milta hai jisse wo apne goals confidently achieve kare.</p>
+      </div>
+      <div class="box">
+        <h3>Our Teachers</h3>
+        <ul>
+          <li><strong>Preeti Tewatia</strong> — Data Analytics & Programming (Python, SQL, DSA)</li>
+          <li><strong>Rahul Sharma</strong> — Mathematics (Boards & JEE Foundation)</li>
+          <li><strong>Anita Verma</strong> — English & Communication</li>
+        </ul>
+        <p class="notice">Names/subjects ko aap apne team ke hisaab se edit kar sakte hain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="container">
+      <h2>Courses</h2>
+      <p class="sub">Subjects, duration, fees & syllabus details.</p>
+      <div class="courses">
+        <!-- Course 1 -->
+        <div class="card">
+          <span class="chip">Boards (IX–XII)</span>
+          <h3>Mathematics Mastery</h3>
+          <p><span class="price">₹7,999</span> • 3 Months • 24 Sessions</p>
+          <details>
+            <summary>Syllabus</summary>
+            <ul>
+              <li>Algebra & Polynomials</li>
+              <li>Trigonometry Basics</li>
+              <li>Geometry & Coordinate</li>
+              <li>Statistics & Probability</li>
+            </ul>
+          </details>
+        </div>
+        <!-- Course 2 -->
+        <div class="card">
+          <span class="chip">Coding</span>
+          <h3>Python + Data Analysis</h3>
+          <p><span class="price">₹9,999</span> • 8 Weeks • Weekend Batch</p>
+          <details>
+            <summary>Syllabus</summary>
+            <ul>
+              <li>Python Basics, Functions</li>
+              <li>Pandas, NumPy</li>
+              <li>Data Cleaning & Viz</li>
+              <li>Mini Projects</li>
+            </ul>
+          </details>
+        </div>
+        <!-- Course 3 -->
+        <div class="card">
+          <span class="chip">Competitive</span>
+          <h3>Aptitude & Reasoning</h3>
+          <p><span class="price">₹6,499</span> • 6 Weeks • 18 Sessions</p>
+          <details>
+            <summary>Syllabus</summary>
+            <ul>
+              <li>Quant: Percentages, Ratios</li>
+              <li>Reasoning: Puzzles & Series</li>
+              <li>Data Interpretation</li>
+              <li>Mock Tests</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="container">
+      <h2>Schedule / Batch Timings</h2>
+      <p class="sub">Example timetable — apne batches ke hisaab se update karein.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>Course</th>
+            <th>Days</th>
+            <th>Time</th>
+            <th>Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#B101</td><td>Mathematics IX–X</td><td>Mon, Wed, Fri</td><td>5:00–6:00 PM</td><td>Offline</td>
+          </tr>
+          <tr>
+            <td>#B202</td><td>Python + DA</td><td>Sat, Sun</td><td>10:00–12:00 PM</td><td>Online</td>
+          </tr>
+          <tr>
+            <td>#B303</td><td>Aptitude</td><td>Tue, Thu</td><td>6:30–8:00 PM</td><td>Offline</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ADMISSION FORM -->
+  <section id="admission">
+    <div class="container">
+      <h2>Admission Form</h2>
+      <p class="sub">Fill your details, we will reach you within 24 hours.</p>
+      <div class="grid-2">
+        <form class="form" id="admissionForm">
+          <div class="row">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" placeholder="Enter your name" required />
+          </div>
+          <div class="row">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="10-digit number" pattern="[0-9]{10}" required />
+          </div>
+          <div class="row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="row">
+            <label for="course">Select Course</label>
+            <select id="course" name="course" required>
+              <option value="" disabled selected>Choose…</option>
+              <option>Mathematics Mastery</option>
+              <option>Python + Data Analysis</option>
+              <option>Aptitude & Reasoning</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="batch">Preferred Batch</label>
+            <select id="batch" name="batch" required>
+              <option value="" disabled selected>Choose…</option>
+              <option>#B101 (M/W/F 5–6 PM)</option>
+              <option>#B202 (Sat–Sun 10–12 AM)</option>
+              <option>#B303 (T/Th 6:30–8 PM)</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="message">Message (Optional)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Any question or note..."></textarea>
+          </div>
+          <button type="submit">Submit Application</button>
+          <p class="notice">By submitting, you agree to our privacy policy.</p>
+        </form>
+        <div class="form">
+          <h3>Why Join Us?</h3>
+          <ul>
+            <li>Personalised learning plans</li>
+            <li>Regular assessments & feedback</li>
+            <li>Scholarships for toppers</li>
+            <li>Parent‑teacher interaction</li>
+          </ul>
+          <p class="notice">Form submissions currently show a success popup (demo). Backend email/DB can be added later.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <p class="sub">Classroom moments & events</p>
+      <div class="gallery" id="galleryGrid">
+        <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1200&auto=format&fit=crop" alt="Class 1"/>
+        <img src="https://images.unsplash.com/photo-1523246310630-0f3f7f1b6b7a?q=80&w=1200&auto=format&fit=crop" alt="Class 2"/>
+        <img src="https://images.unsplash.com/photo-1523580846011-1a6a1d9b7b1a?q=80&w=1200&auto=format&fit=crop" alt="Class 3"/>
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1200&auto=format&fit=crop" alt="Class 4"/>
+        <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop" alt="Class 5"/>
+        <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="Class 6"/>
+        <img src="https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?q=80&w=1200&auto=format&fit=crop" alt="Class 7"/>
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Class 8"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact">
+      <div class="form">
+        <h2>Contact Us</h2>
+        <p class="sub">Address, phone, email & map</p>
+        <p><strong>Address:</strong> Shop 12, Main Market, Sector 11, Faridabad, Haryana</p>
+        <p><strong>Phone:</strong> +91 98xx‑xx‑xxxx</p>
+        <p><strong>Email:</strong> hello@preeticoaching.in</p>
+        <p><strong>WhatsApp:</strong> +91 98xx‑xx‑xxxx</p>
+        <a class="cta" href="#admission" style="display:inline-block;margin-top:10px;">Apply Now</a>
+      </div>
+      <div class="map-wrap">
+        <!-- Replace the src below with your actual Google Maps embed link -->
+        <iframe title="Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.947247232246!2d77.309!3d28.408!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cdc3a4e0f0b6b%3A0x0000000000000000!2sSector%2011%2C%20Faridabad%2C%20Haryana!5e0!3m2!1sen!2sin!4v0000000000" width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="container foot">
+      <span>© <span id="y"></span> Preeti Coaching Centre</span>
+      <span>Made with ❤️ in India</span>
+    </div>
+  </section>
+
+  <script>
+    // Footer year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Admission form (demo submit)
+    const form = document.getElementById('admissionForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      alert(`Thank you, ${data.name}!\nYour application for "${data.course}" has been received. We will contact you soon.`);
+      form.reset();
+    });
+
+    // Simple lightbox (click to enlarge)
+    document.querySelectorAll('.gallery img').forEach(img=>{
+      img.addEventListener('click',()=>{
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:1000';
+        const big = document.createElement('img');
+        big.src = img.src; big.alt = img.alt;
+        big.style.cssText = 'max-width:90vw;max-height:85vh;border-radius:16px;border:1px solid rgba(255,255,255,.2)';
+        overlay.appendChild(big);
+        overlay.addEventListener('click',()=>document.body.removeChild(overlay));
+        document.body.appendChild(overlay);
+      });
+    });
+  </script>
+</body>
+</html>
+

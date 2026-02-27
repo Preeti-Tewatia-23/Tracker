@@ -1,0 +1,5 @@
+file = open("p.txt", "r")
+content = file.read()
+words = content.split()
+print("Total Number of words: ", len(words))
+file.close()
